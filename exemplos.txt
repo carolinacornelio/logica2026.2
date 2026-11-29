@@ -144,3 +144,26 @@ ____________________PARTE 2 - REGRAS____________________
 8.3 Natalia e Deyvison nao tem filme em comum
     para_assistir_juntos(natalia, deyvison, F).
     resposta: false
+
+____________________PARTE 3 - PREDICADOS DE CONSULTA____________________
+
+
+Recomendacoes novas da Natalia (ela ja viu Um Lugar Silencioso)
+lista_recomendacoes(natalia, L).
+resposta: L = [toy_story, shrek, como_treinar_seu_dragao]
+
+Filmes de terror
+filmes_do_genero(terror, L).
+resposta: L = [um_lugar_silencioso, panico]
+
+Quantos filmes de comedia?
+quantos_filmes(comedia, Q).
+resposta: Q = 4
+
+Todos os classicos em uma lista
+filmes_classicos(L).
+resposta: L = [toy_story, matrix, de_volta_para_o_futuro, panico]
+
+Pares que podem ver Nanny McPhee juntos
+pares_para_assistir(nanny_mcphee, P).
+resposta: P = [deyvison-vitoria, deyvison-laura, laura-vitoria]
