@@ -58,13 +58,13 @@ gosta(guilherme,acao).
 gosta(deyvison,comedia).
 
 % assistiu (Nome, Filme) 
-assistiu(natalia,um lugar silencioso).
+assistiu(natalia,um_lugar_silencioso).
 assistiu(carol,about_time).
 assistiu(fernanda,de_volta_para_o_futuro).
 assistiu(guilherme,vingadores_ultimato).
 assistiu(luan,john_wick).
 
-%  2. REGRAS LÓGICAS
+%  2. REGRAS LOGICAS
 
 % Regra 1: recomenda um filme se a pessoa gosta do genero e tem idade pra ver
 recomendado(Pessoa, Filme) :-
@@ -103,7 +103,7 @@ nao_visto(Pessoa, Filme) :-
   recomendado(Pessoa, Filme),
   \+ assistiu(Pessoa, Filme).
 
-% Regra 8: filme que duas pessoas podem ver juntas
+% Regra 8: as duas gostam do genero e tem idade para ver
 para_assistir_juntos(P1, P2, Filme) :-
   recomendado(P1, Filme),
   recomendado(P2, Filme),
@@ -130,6 +130,6 @@ filmes_classicos(Lista) :-
 % Lista os pares de pessoas que podem assistir a um filme juntas
 pares_para_assistir(Filme, Pares) :- 
   findall(P1-P2,
-         (para_assistir_juntos(P1, P2 Filme), P1 @< P2),
+         (para_assistir_juntos(P1, P2, Filme), P1 @< P2),
          Pares).
   
